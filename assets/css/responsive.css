@@ -1,0 +1,71 @@
+/* =========================================================
+   Dalāʾil al-Khayrāt — Responsive Overrides
+   Loaded after style.css
+   ========================================================= */
+
+/* Extra-small phones (< 380px) */
+@media (max-width: 379px) {
+    :root { --pad: .9rem; }
+    .btn { padding: .6rem 1rem; font-size: .88rem; }
+    .hero-ar { font-size: 2rem; }
+    .reading-grid { grid-template-columns: 1fr; }
+    .fact-value { font-size: .88rem; }
+}
+
+/* Small phones (≤ 480px) */
+@media (max-width: 480px) {
+    body { font-size: 15px; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .hero-actions .btn { width: 100%; }
+    .resource-link { width: 100%; justify-content: center; }
+}
+
+/* Tablets (≥ 768px) */
+@media (min-width: 768px) {
+    body { font-size: 16px; }
+}
+
+/* Large screens (≥ 1200px) */
+@media (min-width: 1200px) {
+    :root { --container: 1140px; }
+}
+
+/* Landscape phones — fix 100vh issues */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-card { padding: 1.5rem 1.25rem; }
+    .hero-ar { font-size: 1.8rem; }
+    .hero-lead { margin-bottom: 1rem; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Dark mode (respects OS, opt-in only) */
+@media (prefers-color-scheme: dark) {
+    /* Uncomment to enable dark theme:
+    :root {
+        --c-bg:        #1c1a16;
+        --c-surface:   #262219;
+        --c-surface-2: #2f2a20;
+        --c-border:    #3a3226;
+        --c-border-hi: #6b5d4b;
+        --c-text:      #ece5d8;
+        --c-text-soft: #e0d6c4;
+        --c-text-mute: #b0a28d;
+        --c-text-faint:#857765;
+    }
+    */
+}
+
+/* Print */
+@media print {
+    .site-nav, .site-footer, .hero-actions, .cta-strip, .resource-list { display: none !important; }
+    body { background: #fff; color: #000; }
+    .hero-card, .card { box-shadow: none; border-color: #ccc; }
+}

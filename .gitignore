@@ -1,0 +1,49 @@
+# === Secrets — MUST NEVER be committed ===
+config/database.php
+.env
+.env.*
+*.env
+
+# === Database dumps with real data ===
+database/dalailul_khairat .sql
+database/*.sql.bak
+database/*dump*
+database/backups/
+
+# === Local dev artifacts ===
+*.log
+*.log.*
+error_log
+debug.log
+
+# === OS junk ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# === Editors ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === FTP / deploy credentials ===
+.ftpconfig
+.vscode/sftp.json
+deploy.sh
+.ftppass
+
+# === Cache / compiled ===
+*.cache
+.cache/
+tmp/
+temp/
+
+# Additional local DB dump pattern (renamed files)
+database/*_local.sql
+database/*_local.*

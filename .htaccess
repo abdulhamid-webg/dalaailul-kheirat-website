@@ -1,0 +1,24 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Set the base path to your project folder
+    # Using %20 because the folder name has a space ("Dalaailul Kheirat")
+    RewriteBase /Dalaailul%20Kheirat/
+
+    # Allow direct access to existing files and directories
+    # This ensures /pages/bookmarks.php and AJAX routes work correctly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route all other requests through index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Prevent directory listing
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
